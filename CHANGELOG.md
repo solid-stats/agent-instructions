@@ -11,6 +11,21 @@ operational impact level:
 
 Impact: `routine`
 
+## 1.3.0 - 2026-10-24
+
+Impact: `important`
+
+- Select recall sources by task subject and usefulness, including external and
+  cross-project work, without importing source repository rules.
+- Replace mandatory five-wing federation and archive search promotion gates
+  with thematic whole-palace discovery, bounded adaptive limits, and optional
+  wing or room refinement for noise and misses.
+- Distinguish recall sources, destination owners, and instruction scope;
+  preserve project facts while allowing truly independent reusable conclusions
+  to follow their own owner's capture rules.
+- Preserve SolidStats isolation, coordinator-only memory access, immutable
+  archives, verification, capture, correction, and outage boundaries.
+
 ## 1.2.0 - 2026-08-25
 
 Impact: `important`

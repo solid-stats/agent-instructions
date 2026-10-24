@@ -148,4 +148,50 @@ for (const forbidden of ["mempalace_create_tunnel", "mempalace_kg_add", "mempala
   assert(!memory.includes(`call \`${forbidden}\``), `MEMORY.md authorizes forbidden tool ${forbidden}`);
 }
 
+// These checks protect policy text and examples, not live recall behavior.
+for (const [scenario, required] of [
+  ["subject-based external recall", [
+    "including external and cross-project",
+    "load this canonical contract",
+    "does not make an external repository a manifest consumer",
+    "a generic contract must not fill its",
+  ]],
+  ["bounded discovery and archive-noise refinement", [
+    "whole selected SolidStats palace",
+    "20 candidates is a reasonable initial limit",
+    "increase it adaptively within a bounded search",
+    "initial 20 results are all historical archive",
+    "refine into the relevant active wing or room",
+    "new substantive topic",
+  ]],
+  ["independent capture and source-rule scope", [
+    "A paraphrase, summary, or copy is not independent new knowledge",
+    "A personal record may cite SolidStats",
+    "A SolidStats record must never cite or depend on personal",
+    "without applying SolidStats Git rules",
+    "under its own owner rules",
+  ]],
+  ["preserved access and mutation gates", [
+    "must not independently query or mutate SolidStats",
+    "retry one safe read once later",
+    "Archive drawers are immutable",
+    "exact IDs and mutations shown in that batch",
+  ]],
+]) {
+  for (const text of required) {
+    assert(memory.includes(text), `${scenario}: MEMORY.md is missing ${text}`);
+  }
+}
+for (const obsolete of [
+  "Unfiltered top-k search is forbidden",
+  "Search every\nactive wing exactly once",
+  "Initial recall searches all five active wings",
+  "Do not widen an unpromoted foreign archive",
+]) {
+  assert(!memory.includes(obsolete), `obsolete recall rule remains: ${obsolete}`);
+}
+const gsd = readFileSync(join(repoRoot, "shared", "GSD.md"), "utf8");
+assert(!gsd.includes("federated recall"), "GSD adapter retains obsolete recall routing");
+assert(gsd.includes("thematic recall"), "GSD adapter must reference thematic recall");
+
 console.log("Contract invariants passed.");

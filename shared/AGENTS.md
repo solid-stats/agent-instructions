@@ -174,6 +174,10 @@ top-level task. Specialists and subagents receive filtered context and must not
 independently query or mutate SolidStats memory. Never substitute a generic,
 personal, VocalClub, or flat-global memory store.
 
+Select relevant recall by task subject, including external or cross-project
+work, under the source memory contract. Keep recall sources, knowledge owners,
+and the scope of repository rules distinct as defined in `MEMORY.md`.
+
 The native GSD MemPalace capability is deliberately disabled. `GSD.md` keeps
 SolidStats memory active through coordinator-owned recall and semantic closure;
 do not interpret `mempalace.enabled: false` as permission to skip the managed
