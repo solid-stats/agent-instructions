@@ -11,6 +11,17 @@ operational impact level:
 
 Impact: `routine`
 
+## 1.3.1 - 2026-10-24
+
+Impact: `important`
+
+- Limit the shared contract to SolidStats project memory and its knowledge
+  ownership; remove policy for independently governed memory destinations.
+- Defer other relevant sources to their own contracts while preventing them
+  from substituting for SolidStats project memory.
+- Preserve external recall, thematic search and refinement, coordinator-only
+  access, and the existing SolidStats lifecycle and outage rules.
+
 ## 1.3.0 - 2026-10-24
 
 Impact: `important`

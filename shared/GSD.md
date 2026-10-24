@@ -83,5 +83,6 @@ the generic MemPalace curator.
 ## Failure behavior
 
 If `solidstats_memory` is unavailable, follow the one-retry and primary-evidence
-fallback contract in `MEMORY.md`. GSD continues; it must not use a different
-palace, generic CLI, flat memory, or local outbox.
+fallback contract in `MEMORY.md`. GSD continues from current primary evidence;
+it must not substitute another store, generic CLI, flat memory, or local outbox
+for SolidStats project memory.

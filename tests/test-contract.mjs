@@ -164,12 +164,12 @@ for (const [scenario, required] of [
     "refine into the relevant active wing or room",
     "new substantive topic",
   ]],
-  ["independent capture and source-rule scope", [
-    "A paraphrase, summary, or copy is not independent new knowledge",
-    "A personal record may cite SolidStats",
-    "A SolidStats record must never cite or depend on personal",
+  ["project ownership and source-rule scope", [
+    "SolidStats project knowledge stays with its project owner",
+    "This contract governs only",
+    "including access and capture authority",
     "without applying SolidStats Git rules",
-    "under its own owner rules",
+    "Capture only SolidStats project knowledge",
   ]],
   ["preserved access and mutation gates", [
     "must not independently query or mutate SolidStats",
@@ -193,5 +193,16 @@ for (const obsolete of [
 const gsd = readFileSync(join(repoRoot, "shared", "GSD.md"), "utf8");
 assert(!gsd.includes("federated recall"), "GSD adapter retains obsolete recall routing");
 assert(gsd.includes("thematic recall"), "GSD adapter must reference thematic recall");
+for (const [name, text] of [["AGENTS.md", sharedAgents], ["MEMORY.md", memory], ["GSD.md", gsd]]) {
+  assert(
+    !/personal memory|mempalace_personal/iu.test(text),
+    `${name} must not define policy for an individually owned memory store`,
+  );
+  assert(text.includes("for SolidStats project memory"), `${name} must scope the no-substitution rule`);
+}
+assert(
+  sharedAgents.includes("Independently relevant sources follow their own"),
+  "shared AGENTS.md must defer independently relevant sources to their contracts",
+);
 
 console.log("Contract invariants passed.");

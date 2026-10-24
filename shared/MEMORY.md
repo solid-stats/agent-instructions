@@ -23,8 +23,8 @@ silent parts or substitute another lifecycle.
 ## Instance and authority boundary
 
 - Use only the MCP server named `solidstats_memory` for SolidStats memory.
-- Never use a generic `mempalace`, `mempalace_personal`, `vocalclub_memory`,
-  flat global memory, or a local outbox as a substitute.
+- Do not substitute another store, flat memory, or a local outbox for SolidStats
+  project memory. Other relevant sources remain governed by their own contracts.
 - The shared bearer token does not provide personal attribution or per-tool
   authorization. Treat every mutation as privileged.
 - Current user instructions and applicable repository instructions have the
@@ -111,7 +111,8 @@ memory. A nested workflow does not create a second memory lifecycle.
 
 If `solidstats_memory` is unavailable, retry one safe read once later in the
 same task, continue from current primary evidence, and warn in the final
-handoff. Never fall back to another palace, flat memory, or a local outbox.
+handoff. Do not substitute another palace, flat memory, or a local outbox for
+SolidStats project memory.
 
 ## Thematic recall and coverage
 
@@ -174,29 +175,21 @@ Do not enumerate unrelated wings or dump the corpus to manufacture coverage.
 
 ## Source scope and knowledge destination
 
-Project facts remain owned by SolidStats even when another project or a skill
-uses them. A paraphrase, summary, or copy is not independent new knowledge and
-must not be mirrored into personal memory.
-
-Project or skill work may also produce a truly independent, reusable
-cross-project conclusion. Route that conclusion to its actual owner under that
-owner's contract, including personal memory when appropriate; this contract
-does not grant permission to write there. A personal record may cite SolidStats
-memory as evidence. A SolidStats record must never cite or depend on personal
-memory, because shared readers may not have access to it.
+SolidStats project knowledge stays with its project owner even when another
+project or a skill uses it. Reading another source does not transfer ownership
+or make that source's repository rules apply here. This contract governs only
+SolidStats memory; other sources and their knowledge owners follow their own
+contracts, including access and capture authority.
 
 For example, an external skill-design task may read a relevant SolidStats
 convention under this contract without applying SolidStats Git rules to the
-skill repository. The SolidStats-specific convention stays here. A separately
-verified general method learned from that work may qualify for personal
-cross-project capture under its own owner rules; merely restating the
-convention does not.
+skill repository. The SolidStats-specific convention stays here.
 
 ## Durable capture gate
 
 Before the first final handoff that closes a completed top-level task, classify
-its verified semantic conclusions. Capture only knowledge useful beyond the
-task:
+its verified semantic conclusions. Capture only SolidStats project knowledge
+useful beyond the task:
 
 - an accepted decision;
 - an API, data, parser, queue, or integration contract;
@@ -288,7 +281,8 @@ records may remain unpromoted.
 ## Acceptance invariants
 
 - `solidstats_memory` is the only SolidStats MCP namespace.
-- Personal and VocalClub memory remain isolated.
+- Other stores do not substitute for SolidStats project memory; their own
+  contracts govern independently relevant sources.
 - Recall follows the subject across the selected palace with bounded adaptive
   limits; wing filters refine noise or misses rather than mandate federation.
 - External recall loads this source contract without importing repository rules.
@@ -298,7 +292,7 @@ records may remain unpromoted.
 - Tunnels, KG, diary, raw GSD artifacts, and agent wings are absent.
 - Durable capture writes one verified fact once; no conclusion means no write.
 - Recall sources, knowledge owners, and instruction scopes remain distinct;
-  project facts are not mirrored and shared records never depend on personal memory.
+  SolidStats project knowledge stays with its project owner.
 - Corrections require exact curator preview, approval, mutation, and read-back.
 - UAT creates no permanent data.
 - Every consumer repository carries the same accepted contract version.
