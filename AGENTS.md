@@ -44,8 +44,10 @@ Documentation in this repository is English except for its bilingual
 2. If the change touches `gsd/common-config.json`, verify it against real
    consumer `.planning/config.json` files. A key belongs there only when it is
    universally required.
-3. Run the complete test suite, commit, and push this canonical repository.
-4. Complete any release-specific acceptance gate, then run
+3. Run the complete test suite. For releases that require live runtime
+   acceptance, record the accepted deployment and verification in the
+   changelog before committing and pushing this canonical repository.
+4. Confirm any release-specific acceptance gates are complete, then run
    `sh scripts/sync-consumers.sh --workspace-root ..`.
 5. Review, test, commit, and publish every consumer through its applicable Git
    route. Finish with

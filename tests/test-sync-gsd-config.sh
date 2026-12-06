@@ -52,19 +52,19 @@ if (value.dynamic_routing.max_escalations !== 1) process.exit(1);
 if (value.dynamic_routing.tier_models.light !== "haiku") process.exit(1);
 if (value.dynamic_routing.tier_models.standard !== "sonnet") process.exit(1);
 if (value.dynamic_routing.tier_models.heavy !== "opus") process.exit(1);
-if (value.effort.default !== "medium") process.exit(1);
-if (value.effort.routing_tier_defaults.light !== "medium") process.exit(1);
-if (value.effort.routing_tier_defaults.standard !== "medium") process.exit(1);
-if (value.effort.routing_tier_defaults.heavy !== "medium") process.exit(1);
-if (value.effort.agent_overrides["gsd-executor"] !== "medium") process.exit(1);
-if (value.effort.agent_overrides["gsd-planner"] !== "medium") process.exit(1);
-if (value.effort.agent_overrides["gsd-plan-checker"] !== "medium") process.exit(1);
-if (value.effort.agent_overrides["gsd-code-reviewer"] !== "medium") process.exit(1);
-if (value.effort.agent_overrides["gsd-verifier"] !== "medium") process.exit(1);
+if (value.effort.default !== "high") process.exit(1);
+if (value.effort.routing_tier_defaults.light !== "xhigh") process.exit(1);
+if (value.effort.routing_tier_defaults.standard !== "high") process.exit(1);
+if (value.effort.routing_tier_defaults.heavy !== "high") process.exit(1);
+if (value.effort.agent_overrides["gsd-executor"] !== "high") process.exit(1);
+if (value.effort.agent_overrides["gsd-planner"] !== "high") process.exit(1);
+if (value.effort.agent_overrides["gsd-plan-checker"] !== "high") process.exit(1);
+if (value.effort.agent_overrides["gsd-code-reviewer"] !== "high") process.exit(1);
+if (value.effort.agent_overrides["gsd-verifier"] !== "high") process.exit(1);
 if (value.effort.agent_overrides["gsd-security-auditor"] !== "high") process.exit(1);
-if (value.model_overrides["gsd-plan-checker"] !== "gpt-5.6-terra") process.exit(1);
-if (value.model_overrides["gsd-code-reviewer"] !== "gpt-5.6-sol") process.exit(1);
-if (value.model_overrides["gsd-verifier"] !== "gpt-5.6-sol") process.exit(1);
+if (value.model_overrides["gsd-plan-checker"] !== "gpt-6.2-sol") process.exit(1);
+if (value.model_overrides["gsd-code-reviewer"] !== "gpt-6.2-sol") process.exit(1);
+if (value.model_overrides["gsd-verifier"] !== "gpt-6.2-sol") process.exit(1);
 for (const key of [
   "enabled",
   "recall_on_discuss",

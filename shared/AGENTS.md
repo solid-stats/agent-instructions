@@ -174,8 +174,9 @@ This repository's primary active wing is `{{SOLIDSTATS_PRIMARY_MEMORY_WING}}`.
 Its primary archive wing is `{{SOLIDSTATS_PRIMARY_ARCHIVE_WING}}` (`none`
 means no repository-bound archive).
 
-The main agent owns the contract-defined recall and closure capture for the
-top-level task. Specialists and subagents receive filtered context and must not
+Apply the managed contract's no-memory gate before any memory call. The main
+agent owns recall, closure capture, and permitted mutations for the top-level
+task. Specialists and subagents receive filtered context and must not
 independently query or mutate SolidStats memory. Do not substitute another store
 for SolidStats project memory. Independently relevant sources follow their own
 contracts.

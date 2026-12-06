@@ -113,19 +113,19 @@ const autonomousBaseline = new Map([
   ["dynamic_routing.tier_models.light", "haiku"],
   ["dynamic_routing.tier_models.standard", "sonnet"],
   ["dynamic_routing.tier_models.heavy", "opus"],
-  ["effort.default", "medium"],
-  ["effort.routing_tier_defaults.light", "medium"],
-  ["effort.routing_tier_defaults.standard", "medium"],
-  ["effort.routing_tier_defaults.heavy", "medium"],
-  ["effort.agent_overrides.gsd-executor", "medium"],
-  ["effort.agent_overrides.gsd-planner", "medium"],
-  ["effort.agent_overrides.gsd-plan-checker", "medium"],
-  ["effort.agent_overrides.gsd-code-reviewer", "medium"],
-  ["effort.agent_overrides.gsd-verifier", "medium"],
+  ["effort.default", "high"],
+  ["effort.routing_tier_defaults.light", "xhigh"],
+  ["effort.routing_tier_defaults.standard", "high"],
+  ["effort.routing_tier_defaults.heavy", "high"],
+  ["effort.agent_overrides.gsd-executor", "high"],
+  ["effort.agent_overrides.gsd-planner", "high"],
+  ["effort.agent_overrides.gsd-plan-checker", "high"],
+  ["effort.agent_overrides.gsd-code-reviewer", "high"],
+  ["effort.agent_overrides.gsd-verifier", "high"],
   ["effort.agent_overrides.gsd-security-auditor", "high"],
-  ["model_overrides.gsd-plan-checker", "gpt-5.6-terra"],
-  ["model_overrides.gsd-code-reviewer", "gpt-5.6-sol"],
-  ["model_overrides.gsd-verifier", "gpt-5.6-sol"],
+  ["model_overrides.gsd-plan-checker", "gpt-6.2-sol"],
+  ["model_overrides.gsd-code-reviewer", "gpt-6.2-sol"],
+  ["model_overrides.gsd-verifier", "gpt-6.2-sol"],
 ]);
 for (const [key, value] of autonomousBaseline) {
   assert(common[key] === value, `unexpected autonomous baseline for ${key}`);
@@ -162,7 +162,7 @@ for (const [scenario, required] of [
     "increase it adaptively within a bounded search",
     "initial 20 results are all historical archive",
     "refine into the relevant active wing or room",
-    "new substantive topic",
+    "A new task stage, method,",
   ]],
   ["project ownership and source-rule scope", [
     "SolidStats project knowledge stays with its project owner",
@@ -173,9 +173,40 @@ for (const [scenario, required] of [
   ]],
   ["preserved access and mutation gates", [
     "must not independently query or mutate SolidStats",
-    "retry one safe read once later",
+    "retry one safe read later in the same task",
     "Archive drawers are immutable",
     "exact IDs and mutations shown in that batch",
+  ]],
+  ["no-memory and recovery", [
+    "before any project\nmemory I/O",
+    "including through GSD,\nsubagents, and recovery",
+    "the required scoped recall succeed",
+    "search and deduplicate in the exact authorized destination",
+  ]],
+  ["bounded edit and archive link authority", [
+    "server-enforced content-only operation",
+    "`solidstats_edit_drawer_content`",
+    "`solidstats_change_drawer_link`",
+    "`solidstats_get_drawer_links`",
+    "expected current revision",
+    "verified same-owner archive record when current primary evidence",
+    "check both directions for every distinct\nfull drawer fetched",
+    "records remain immutable even in the curator flow",
+    "Automatically link verified material pairs discovered in ordinary work",
+    "separate\n  operator-authorized route",
+    "Only the authorized operator may perform a relocation",
+  ]],
+  ["release binds runtime acceptance", [
+    "the release owner must accept the live deployment",
+    "deployed runtime identity, and verified scope in the canonical",
+    "A managed bundle installed from an accepted published revision",
+    "the loaded contract files match the canonical sources or their generated",
+    "companions for the published revision that supplies both `CONTRACT_VERSION`",
+  ]],
+  ["historical decision source and dated conclusion", [
+    "Include its precise locator in the drawer's\nsources when it exists",
+    "subject, reusable use case, conclusion",
+    "event and verification dates separately",
   ]],
 ]) {
   for (const text of required) {
@@ -193,6 +224,8 @@ for (const obsolete of [
 const gsd = readFileSync(join(repoRoot, "shared", "GSD.md"), "utf8");
 assert(!gsd.includes("federated recall"), "GSD adapter retains obsolete recall routing");
 assert(gsd.includes("thematic recall"), "GSD adapter must reference thematic recall");
+assert(gsd.includes("Fill uncovered\nneeds"), "GSD adapter must check newly uncovered needs");
+assert(gsd.includes("no-memory gate"), "GSD adapter must preserve the no-memory gate");
 for (const [name, text] of [["AGENTS.md", sharedAgents], ["MEMORY.md", memory], ["GSD.md", gsd]]) {
   assert(
     !/personal memory|mempalace_personal/iu.test(text),

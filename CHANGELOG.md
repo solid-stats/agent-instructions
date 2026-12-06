@@ -7,9 +7,31 @@ operational impact level:
 - `important`: behavior changes that require consumer review;
 - `system`: coordinated routing, runtime, or multi-repository cutover.
 
-## Unreleased
+## 2.0.0 - 2026-12-06
 
-Impact: `routine`
+Impact: `system`
+
+Accepted on 2026-12-06. SolidStats runs the
+[governed writer and backup job at revision `84a4a54`][solidstats-runtime-2].
+The live writer reached deployment generation 158 with governance source
+SHA-256 `bea21733dea4c59486a9643b5ad90493b9741cc2174387ef45f6d36946d2daf9`.
+The authenticated public route and a fresh Codex client exposed exactly the
+nine scoped operations. The isolated suite exercised the write guards and
+operator route. The live backup coordinator completed its restoration oracle
+and reactivated the SolidStats backup timer.
+
+[solidstats-runtime-2]: https://github.com/solid-stats/infrastructure/tree/84a4a54eb2cc71c10a3c904d4597c47748be40f6
+
+- Require accepted server-side SolidStats memory operations before activating
+  revised consumer rules.
+- Allow revision-checked corrections to active drawer content and exact
+  bidirectional links, including verified archive targets. Keep archive
+  records immutable and separate curator-controlled changes.
+- Define no-memory mode, coverage restoration, evidence for remembered
+  arrangements, and reconciliation after ambiguous writes.
+- Use GPT-6.2 Sol with high reasoning for standard and heavy GSD roles,
+  including plan checking, code review, and post-execution verification.
+  Use GPT-6 Luna with extra-high reasoning for light roles.
 
 ## 1.3.1 - 2026-10-24
 
