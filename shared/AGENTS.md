@@ -73,6 +73,11 @@ committed; treat commit + push as part of finishing the work, not a separate ask
   `milestone_branch_template`).
 - Every other repo and every non-milestone change: commit on `master`, push directly.
 
+When a push under the standing authorization requires tool approval, cite this
+Git policy in the first approval request and name the destination repository,
+branch, and commits to publish. For a direct push to `master`, verify and state
+why the `server-2` and active GSD milestone exceptions do not apply.
+
 ## Security Minimums
 
 These rules apply to all code, commits, and logs across every SolidStats repo:
